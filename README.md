@@ -8,6 +8,10 @@ The site currently serves a single home page. The root URL (`/`) renders `templa
 
 ```
 .
+├── .env.example
+├── .gitignore
+├── KEYS.md
+├── README.md
 ├── manage.py
 ├── db.sqlite3
 ├── bengalore/
@@ -29,10 +33,14 @@ The site currently serves a single home page. The root URL (`/`) renders `templa
 ```
 
 - `manage.py` is the Django command-line entry point. It uses the `bengalore.settings` settings module.
-- `bengalore/` holds project settings, URL routing, and the WSGI application.
+- `bengalore/` holds project settings, URL routing, and the WSGI application. `settings.py` loads a private `.env` file from the repository root when that file exists, then reads `DJANGO_SECRET_KEY` from the environment.
 - `mysite/` is a Django app. `views.py` defines `home`, which renders `home.html`. `models.py`, `admin.py`, and `tests.py` contain only Django's default starter comments. `apps.py` defines `MysiteConfig`.
 - `templates/home.html` is the home page template. `bengalore/settings.py` loads templates from the `templates` directory.
 - `db.sqlite3` is the SQLite database configured in settings. It contains Django's built-in auth, admin, contenttypes, and sessions tables.
+- `.env.example` is a committed template with a placeholder `DJANGO_SECRET_KEY`. Copy it to `.env` and replace the placeholder before starting the app.
+- `.env` is the private local keys file. It is listed in `.gitignore` and is not part of the repository.
+- `KEYS.md` documents how to create and protect the local keys file.
+- `.gitignore` keeps `.env` and `__pycache__` bytecode out of Git.
 
 `INSTALLED_APPS` lists Django's admin, auth, contenttypes, sessions, messages, and staticfiles apps. The database engine is SQLite. `DEBUG` is enabled.
 
@@ -40,7 +48,7 @@ The site currently serves a single home page. The root URL (`/`) renders `templa
 
 Django must be installed and available on the Python path. `manage.py` raises an error if Django cannot be imported.
 
-The app also needs `DJANGO_SECRET_KEY`. `bengalore/settings.py` loads a private `.env` file from the repository root when that file exists, then reads `DJANGO_SECRET_KEY` from the environment. A value already set in the process environment overrides the file. Startup fails if `DJANGO_SECRET_KEY` is missing.
+The app also needs `DJANGO_SECRET_KEY`. `bengalore/settings.py` loads `.env` when that file exists, then reads `DJANGO_SECRET_KEY` from the environment. A value already set in the process environment overrides the file. Startup fails if `DJANGO_SECRET_KEY` is missing.
 
 From the repository root:
 
@@ -62,6 +70,6 @@ From the repository root:
    python manage.py runserver
    ```
 
-`.env` is listed in `.gitignore` and must stay private. Do not commit it, and do not put a real key in `.env.example`. `KEYS.md` has the same local keys-file setup.
+`.env` must stay private. Do not commit it, and do not put a real key in `.env.example`. `KEYS.md` has the same local keys-file setup.
 
 Then open `http://127.0.0.1:8000/` for the home page and `http://127.0.0.1:8000/admin/` for the Django admin login.
