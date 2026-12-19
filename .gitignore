@@ -1,0 +1,7 @@
+# Private keys file with real credential values. Never commit this.
+.env
+
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*$py.class
