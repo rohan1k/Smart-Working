@@ -36,16 +36,32 @@ The site currently serves a single home page. The root URL (`/`) renders `templa
 
 `INSTALLED_APPS` lists Django's admin, auth, contenttypes, sessions, messages, and staticfiles apps. The database engine is SQLite. `DEBUG` is enabled.
 
-The repository also includes `__pycache__` bytecode compiled with CPython 3.6.
-
 ## Running
 
 Django must be installed and available on the Python path. `manage.py` raises an error if Django cannot be imported.
 
+The app also needs `DJANGO_SECRET_KEY`. `bengalore/settings.py` loads a private `.env` file from the repository root when that file exists, then reads `DJANGO_SECRET_KEY` from the environment. A value already set in the process environment overrides the file. Startup fails if `DJANGO_SECRET_KEY` is missing.
+
 From the repository root:
 
-```bash
-python manage.py runserver
-```
+1. Copy the template:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Edit `.env` and set `DJANGO_SECRET_KEY` to a long random value. You can generate one with:
+
+   ```bash
+   python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+   ```
+
+3. Start the project:
+
+   ```bash
+   python manage.py runserver
+   ```
+
+`.env` is listed in `.gitignore` and must stay private. Do not commit it, and do not put a real key in `.env.example`. `KEYS.md` has the same local keys-file setup.
 
 Then open `http://127.0.0.1:8000/` for the home page and `http://127.0.0.1:8000/admin/` for the Django admin login.
