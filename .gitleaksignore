@@ -1,3 +1,6 @@
-# Known historical finding from an earlier commit. Ignore only this fingerprint.
+# Known historical finding from an earlier commit. Ignore only these fingerprints.
+# The rewritten QA history and the unre-written branches still fetched by CI
+# use different commit hashes for the same old finding.
 # A new secret in a later commit is still reported.
+386629b1d765205885008a2dfb0073565799df89:bengalore/settings.py:django-hardcoded-secret-key:23
 eaa93febb89371fa1d06325f9c2f9332920b730a:bengalore/settings.py:django-hardcoded-secret-key:23
